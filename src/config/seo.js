@@ -1,10 +1,45 @@
+import { ROUTES } from './routes'
 import { SITE } from './site'
+
+export const PRODUCTION_URL = 'https://elora-skincare-phi.vercel.app'
+export const SOCIAL_SHARE_IMAGE = `${PRODUCTION_URL}/og-image.webp`
 
 export const SEO_DEFAULTS = {
   siteName: SITE.name,
+  siteUrl: PRODUCTION_URL,
+  defaultImage: SOCIAL_SHARE_IMAGE,
   defaultTitle: `${SITE.name} — ${SITE.tagline}`,
   defaultDescription:
     'ÉLORA is a luxury lavender-inspired skincare storefront showcase. Explore calm botanical cleansers, serums, moisturisers and evening rituals.',
+}
+
+export const NON_INDEXABLE_PREFIXES = [
+  ROUTES.cart,
+  ROUTES.wishlist,
+  ROUTES.checkout,
+  ROUTES.orderConfirmation,
+  ROUTES.account,
+  ROUTES.login,
+  ROUTES.register,
+  ROUTES.styleGuide,
+]
+
+export function buildCanonicalUrl(pathname = '/') {
+  const cleanPath = String(pathname || '/').split('?')[0].split('#')[0]
+  if (!cleanPath || cleanPath === '/') {
+    return `${PRODUCTION_URL}/`
+  }
+  const normalized = cleanPath.startsWith('/') ? cleanPath : `/${cleanPath}`
+  const trimmed = normalized.replace(/\/+$/, '')
+  return `${PRODUCTION_URL}${trimmed || '/'}`
+}
+
+export function isIndexablePath(pathname = '/') {
+  const cleanPath = String(pathname || '/').split('?')[0].split('#')[0]
+  const normalized = cleanPath.startsWith('/') ? cleanPath : `/${cleanPath}`
+  return !NON_INDEXABLE_PREFIXES.some(
+    (prefix) => normalized === prefix || normalized.startsWith(`${prefix}/`),
+  )
 }
 
 export const PAGE_SEO = {

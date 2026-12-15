@@ -1,11 +1,13 @@
 # ÉLORA — Luxury Skincare E-Commerce Storefront
 
+**Live Demo:** https://elora-skincare-phi.vercel.app/  
+**GitHub Repository:** https://github.com/Tanvir-malnas/elora-skincare  
 **Tagline:** *Calm Skin. Confident You.*  
 **Theme:** *Lavender Serenity*
 
 ÉLORA is a frontend luxury skincare storefront built with React 19, Vite, Tailwind CSS v4, React Router v7, and Framer Motion. It demonstrates a complete luxury beauty shopping flow — from an editorial homepage and URL-synchronized product catalogue to a simulated multi-step checkout, demo authentication, and local order history.
 
-> **Demo Storefront Notice:** ÉLORA is a frontend demonstration project. Products, accounts, promo codes, shipping policies, checkout, and order tracking use mock data and browser-local storage only. No real payments, shipping, or backend authentication take place.
+> **Simulation & Demo Notice:** ÉLORA is a frontend-only demonstration project. **Authentication, payments, and orders are simulated** using mock data, in-memory React state, and browser `localStorage` receipts only. No real user accounts are authenticated, no payment credentials or real transactions are processed, and no physical shipments occur.
 
 ---
 
@@ -48,7 +50,9 @@
 elora/
 ├── public/
 │   ├── favicon.svg
-│   └── robots.txt
+│   ├── og-image.webp              # Social sharing Open Graph / Twitter preview image
+│   ├── robots.txt                 # Crawler directives & production Sitemap URL
+│   └── sitemap.xml                # Static sitemap for public, indexable pages
 ├── src/
 │   ├── app/                       # router.jsx, lazyPages.jsx (lazy routes + error boundary)
 │   ├── assets/images/             # 16 local optimized WebP product & editorial images
@@ -128,16 +132,18 @@ npm run dev
 
 ## Deployment (GitHub & Vercel)
 
-ÉLORA is pre-configured for static SPA hosting on **Vercel**:
+- **Repository:** https://github.com/Tanvir-malnas/elora-skincare
+- **Production URL:** https://elora-skincare-phi.vercel.app/
 
-1. **Repository Setup:** Initialize Git inside `elora/` (or push `elora-phase1/` and set Vercel **Root Directory** to `elora`).
-2. **Vercel Build Settings:**
+ÉLORA is configured for static SPA hosting on **Vercel**:
+
+1. **Vercel Build Settings:**
    - **Framework Preset:** Vite
    - **Build Command:** `npm run build`
    - **Output Directory:** `dist`
-3. **SPA Routing (`vercel.json`):** Configured with a `rewrites` rule so direct requests and browser refreshes on nested routes (e.g. `/shop`, `/product/...`, `/checkout`, `/account/orders/...`, `/faq`) serve `/index.html` cleanly instead of `404`.
+2. **SPA Routing (`vercel.json`):** Configured with a `rewrites` rule (`/((?!assets/).*)` -> `/index.html`) so direct requests and browser refreshes on nested routes (e.g. `/shop`, `/product/...`, `/checkout`, `/account/orders/...`, `/faq`) serve `/index.html` cleanly instead of returning `404`.
+3. **Production SEO & Social Metadata:** Canonical URLs, `og:url`/`og:image`/`twitter:*` metadata (`index.html`, `src/config/seo.js`, `src/hooks/usePageTitle.js`), `public/robots.txt`, and `public/sitemap.xml` are configured for `https://elora-skincare-phi.vercel.app/`.
 4. **Environment Variables:** None required to run the demo storefront (`isMockMode` stays active when `VITE_API_BASE_URL` is unset).
-5. **Post-Deploy Checklist:** Once the final production domain is assigned, add `<link rel="canonical">` tags and `Sitemap:` in `public/robots.txt` + `public/sitemap.xml`.
 
 ---
 
@@ -145,12 +151,12 @@ npm run dev
 
 1. Set `VITE_API_BASE_URL` in `.env` so `isMockMode` in `src/services/httpClient.js` switches off mock mode.
 2. Replace synchronous mock accessors in `productService.js`, `authService.js`, and `orderService.js` with `httpClient` REST requests (`/products`, `/auth/*`, `/orders/*`) using HttpOnly session cookies.
-3. Add server-side stock validation, real payment gateway webhooks, and dynamic server-rendered meta tags / `sitemap.xml` once the production domain is assigned.
+3. Add server-side stock validation, real payment gateway webhooks, and dynamic server-rendered product metadata once a catalog database is connected.
 
 ---
 
 ## Current Limitations
 
-- **Client-Side SPA SEO:** Route titles and meta tags update on mount via `usePageTitle`; social crawlers that do not execute JavaScript read the base metadata in `index.html`. `canonical` links and `sitemap.xml` should be configured once a production domain is finalized.
-- **Frontend-Only Auth & Orders:** Demo login and order receipts are illustrative only; local orders are tied to the current browser (`localStorage`), not a backend user database.
-- **Automated Testing Scope:** Unit/domain logic is verified with Node's built-in test runner (`npm test`). End-to-end UI rendering should be verified manually in a browser when Chrome remote debugging is unavailable.
+- **Simulated Authentication, Payments & Orders:** Demo login, registration, Cash-on-Delivery / UPI checkout selections, order creation, and 5-stage order tracking are frontend-only simulations. Profile sessions reside in memory only (no passwords or tokens persisted), and demo order receipts live only in the current browser's `localStorage`.
+- **Client-Side SPA SEO:** Base Open Graph, Twitter, and canonical metadata live in `index.html`, while per-route canonicals, descriptions, and `noindex` tags update on mount via `usePageTitle`. Social scrapers that do not execute JavaScript read the root metadata in `index.html`.
+- **Automated Testing Scope:** Domain, validation, pricing, FAQ, SEO, and routing rules are verified with Node's built-in test runner (`npm test`). Live headless Chrome verification should be run manually or in CI where Chrome remote debugging is available.

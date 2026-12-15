@@ -4,7 +4,9 @@ import usePageTitle from '@/hooks/usePageTitle'
 import { ROUTES } from '@/config/routes'
 
 export default function NotFound() {
-  usePageTitle('Page not found', 'The requested ÉLORA page could not be found.')
+  usePageTitle('Page not found', 'The requested ÉLORA page could not be found.', {
+    noIndex: true,
+  })
 
   return (
     <Container className="py-16 sm:py-24">

@@ -5,7 +5,7 @@ import Container from '@/components/ui/Container'
 import Button from '@/components/ui/Button'
 import usePageTitle from '@/hooks/usePageTitle'
 import useRecentlyViewed from '@/hooks/useRecentlyViewed'
-import { ROUTES } from '@/config/routes'
+import { ROUTES, productPath } from '@/config/routes'
 import {
   getCategoryLabel,
   getProductByIdOrSlug,
@@ -25,6 +25,11 @@ export default function ProductDetail() {
     product
       ? `${product.name} (${product.volume}) — ${product.subtitle}. ${product.description}`
       : 'The requested ÉLORA formulation could not be found.',
+    {
+      canonicalPath: product ? productPath(product.id) : undefined,
+      noIndex: !product,
+      imagePath: product?.images?.[0]?.src,
+    },
   )
 
   const { products: recentlyViewed, recordView } = useRecentlyViewed(product?.id ?? null)

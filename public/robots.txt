@@ -1,5 +1,4 @@
 # Robots configuration for ÉLORA storefront demonstration.
-# Add a Sitemap directive once the final deployment URL is known.
 User-agent: *
 Allow: /
 Disallow: /cart
@@ -10,3 +9,5 @@ Disallow: /account
 Disallow: /login
 Disallow: /register
 Disallow: /style-guide
+
+Sitemap: https://elora-skincare-phi.vercel.app/sitemap.xml
