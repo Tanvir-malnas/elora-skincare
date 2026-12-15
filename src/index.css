@@ -1,0 +1,69 @@
+@import "tailwindcss";
+
+/*
+  ÉLORA — Lavender Serenity theme.
+  Tailwind v4 reads these tokens and generates classes from them,
+  e.g. --color-plum  ->  bg-plum, text-plum, border-plum.
+  Note: "wisteria" (#B3A0CB) is too light for text on light backgrounds.
+  Use it for borders, rules and decoration only.
+*/
+@theme {
+  --color-mist: #F3EFF8;
+  --color-lilac: #DDD2EA;
+  --color-wisteria: #B3A0CB;
+  --color-plum: #75618E;
+  --color-plum-deep: #5C4A73; /* button hover, derived from plum */
+  --color-ink: #342B43;
+  --color-ink-soft: #5B5069; /* secondary text, still AA on mist */
+
+  --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "DM Sans Variable", "DM Sans", system-ui, -apple-system, sans-serif;
+
+  --radius-sm: 2px;
+  --radius-md: 4px;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+  }
+
+  body {
+    background-color: var(--color-mist);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+  }
+
+  ::selection {
+    background-color: var(--color-lilac);
+    color: var(--color-ink);
+  }
+
+  /* Visible keyboard focus everywhere */
+  :focus-visible {
+    outline: 2px solid var(--color-plum);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *, *::before, *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+    }
+  }
+}

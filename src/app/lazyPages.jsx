@@ -1,0 +1,15 @@
+import { lazy } from 'react'
+
+export const Shop = lazy(() => import('@/pages/Shop'))
+export const ProductDetail = lazy(() => import('@/pages/ProductDetail'))
+export const Cart = lazy(() => import('@/pages/Cart'))
+export const Wishlist = lazy(() => import('@/pages/Wishlist'))
+export const Checkout = lazy(() => import('@/pages/Checkout'))
+export const OrderConfirmation = lazy(() => import('@/pages/OrderConfirmation'))
+export const Login = lazy(() => import('@/pages/Login'))
+export const Register = lazy(() => import('@/pages/Register'))
+export const Account = lazy(() => import('@/pages/Account'))
+export const OrderDetail = lazy(() => import('@/pages/OrderDetail'))
+export const FAQ = lazy(() => import('@/pages/FAQ'))
+export const StyleGuide = lazy(() => import('@/pages/StyleGuide'))
+export const NotFound = lazy(() => import('@/pages/NotFound'))
